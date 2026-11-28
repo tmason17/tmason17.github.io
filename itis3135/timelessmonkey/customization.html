@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personalize a Timeless Monkey watch with straps and engravings.">
+  <title>Timeless Monkey | Make It Yours</title>
+  <link rel="stylesheet" href="styles/default.css">
+  <link rel="icon" type="image/png" href="images/favicon.svg.jpg">
+
+  <!-- Vicunadator (Llama) -->
+  <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+  <!-- Accumulus (Cloud) - last item in head -->
+  <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- Loads the shared header and navigation -->
+<div data-include="components/header.html"></div>
+
+<main id="main-content">
+    <section class="intro">
+      <h2 class="page-title">Make It Yours</h2>
+
+      <p>Every watch is a blank canvas waiting for your personal touch. Start with a style you love, then make it uniquely yours with a few simple customizations.</p>
+
+      <p>For a personal touch, we also offer short case-back engravings. Initials, a date, or a few meaningful words are usually enough. We will help you check the spelling and placement before the engraving is finalized.</p>
+    </section>
+
+    <figure class="hero-image">
+      <img src="images/designs.jpg" alt="Illustration of interchangeable watch straps and a watch face" width="1000" height="560">
+      <figcaption>Choose your watch and let's make it uniquely yours.</figcaption>
+    </figure>
+
+    <section class="below">
+      <h3 class="section-title">Customization Made Easy</h3>
+      <p>Take three simple steps to make your watch uniquely yours:</p>
+
+      <ol class="details">
+        <li>Pick a watch from the collection.</li>
+        <li>Choose your next strap style.</li>
+        <li>Add a short engraving if you want one.</li>
+      </ol>
+    </section>
+
+    <!-- Interactive calculator updates the estimated price using JavaScript. -->
+    <section class="below">
+      <h3 class="section-title">Build Your Watch</h3>
+      <p>Select your preferred options to estimate the cost of your personalized watch.</p>
+
+      <form id="watch-customizer" class="customizer">
+        <label for="watch-model">Choose your watch:</label>
+        <select id="watch-model">
+          <option value="79">Classic — $79</option>
+          <option value="119">Diamond — $119</option>
+          <option value="99">Future — $99</option>
+        </select>
+
+        <label for="watch-strap">Choose your strap:</label>
+        <select id="watch-strap">
+          <option value="0">Standard Strap — Included</option>
+          <option value="15">Leather Strap — $15</option>
+          <option value="10">Canvas Strap — $10</option>
+          <option value="25">Metal Strap — $25</option>
+        </select>
+
+        <label for="watch-engraving">Personalized engraving:</label>
+        <select id="watch-engraving">
+          <option value="0">No Engraving</option>
+          <option value="20">Add Engraving — $20</option>
+        </select>
+
+        <p class="price-result">
+          Estimated Total:
+          <output id="watch-total" aria-live="polite">$79.00</output>
+        </p>
+
+        <button type="reset">Reset Options</button>
+      </form>
+
+      <p class="small-note">Prices are estimates for this fictional business and do not include taxes.</p>
+    </section>
+</main>
+
+<!-- Loads the shared footer -->
+<div data-include="components/footer.html"></div>
+
+<script src="scripts/HTMLInclude.min.js"></script>
+<script src="scripts/customization.js"></script>
+</body>
+</html>

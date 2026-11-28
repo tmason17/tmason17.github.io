@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the Classic, Diamond, and Future watches at Timeless Monkey.">
+  <title>Timeless Monkey | The Collection</title>
+  <link rel="stylesheet" href="styles/default.css">
+  <link rel="icon" type="image/png" href="images/favicon.svg.jpg">
+
+  <!-- Vicunadator (Llama) -->
+  <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+  <!-- Accumulus (Cloud) - last item in head -->
+  <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- Loads the shared header and navigation -->
+<div data-include="components/header.html"></div>
+
+<main id="main-content">
+    <section class="intro">
+      <h2 class="page-title">The Collection</h2>
+      <p class="eyebrow">Timeless Monkey / Charlotte, NC</p>
+
+      <p>Our watches come in three everyday styles. The Classic keeps things simple with a clean dial and leather strap. The Diamond offers an elegant diamond-shaped face. The Future has a modern look designed for the next generation.</p>
+
+      <p>Each style is available in a few dial and strap combinations. We keep the choices manageable so you can compare what matters: comfort, readability, and how the watch looks on your wrist.</p>
+    </section>
+
+    <figure class="hero-image">
+      <img src="images/products.jpg" alt="Illustration of three watch styles side by side" width="1000" height="560">
+      <figcaption>Classic, Diamond, and Future are the starting points.</figcaption>
+    </figure>
+
+    <section class="below">
+      <h3 class="section-title">Three Styles, No Guesswork</h3>
+      <p>Each watch is designed for a different occasion, but all three are comfortable enough for everyday use.</p>
+
+      <!-- JavaScript filters the collection based on the selected style. -->
+      <label for="watch-filter">Filter by watch style:</label>
+
+      <select id="watch-filter">
+        <option value="all">All Watches</option>
+        <option value="classic">Classic</option>
+        <option value="diamond">Diamond</option>
+        <option value="future">Future</option>
+      </select>
+
+      <ul class="details" id="watch-list">
+        <li data-style="classic">
+          <strong>Classic:</strong> Easy-to-read dial and leather strap.
+        </li>
+        <li data-style="diamond">
+          <strong>Diamond:</strong> Elegant design with a diamond-shaped face.
+        </li>
+        <li data-style="future">
+          <strong>Future:</strong> Made for the next generation.
+        </li>
+      </ul>
+
+      <p id="filter-result" class="small-note" aria-live="polite">
+        Showing all 3 watch styles.
+      </p>
+    </section>
+</main>
+
+<!-- Loads the shared footer -->
+<div data-include="components/footer.html"></div>
+
+<script src="scripts/HTMLInclude.min.js"></script>
+<script src="scripts/collection.js"></script>
+</body>
+</html>
