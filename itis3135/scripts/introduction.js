@@ -15,10 +15,10 @@ const originalCourses = [
 ];
 
 const originalLinks = [
-    ["Charlotte Web", ""],
-    ["GitHub.io", ""],
-    ["GitHub", ""],
-    ["freeCodeCamp", ""],
+    ["Charlotte Web", "https://webpages.charlotte.edu/tmason17/"],
+    ["GitHub.io", "https://tmason17.github.io/"],
+    ["GitHub", "https://github.com/tmason17"],
+    ["freeCodeCamp", "https://www.freecodecamp.org/tmason17"],
     ["LinkedIn", ""]
 ];
 
@@ -167,7 +167,7 @@ form.addEventListener("submit", (event) => {
     if (uploadedImage) {
         image.src = URL.createObjectURL(uploadedImage);
     } else {
-        image.src = "images/your-photo.jpg";
+        image.src = "images/me.jpg";
     }
 
     image.alt = name;
@@ -297,8 +297,11 @@ function getFormData() {
         courseData.push({
             department: fields[0].value,
             number: fields[1].value,
+            courseNumber: fields[1].value,
             title: fields[2].value,
-            reason: fields[3].value
+            courseTitle: fields[2].value,
+            reason: fields[3].value,
+            reasonForTaking: fields[3].value
         });
     });
 
@@ -322,13 +325,18 @@ function getFormData() {
         adjectives: getValue("adjective"),
         animal: getValue("animal"),
         prettyNameDivider: getValue("divider"),
-        img: document.getElementById("picture").files[0] ? document.getElementById("picture").files[0].name : "images/your-photo.jpg",
+        img: document.getElementById("picture").files[0] ? document.getElementById("picture").files[0].name : "images/me.jpg",
+        pictureAlt: "Photo of " + getValue("firstName") + " " + getValue("lastName"),
         caption: getValue("caption"),
         statement: getValue("statement"),
         personalInfo: {
+            statement: getValue("statement"),
             personalBackground: getValue("personal"),
             professionalBackground: getValue("professional"),
-            academicBackground: getValue("academic")
+            academicBackground: getValue("academic"),
+            primaryWorkComputer: getValue("computer"),
+            primaryWorkLocation: getValue("location"),
+            alternateComputerLocation: getValue("alternate")
         },
         primaryComputer: getValue("computer"),
         primaryLocation: getValue("location"),
@@ -337,8 +345,14 @@ function getFormData() {
         quote: getValue("quote"),
         quoteAuthor: getValue("quoteAuthor"),
         funny: getValue("funny"),
+        funnyItem: getValue("funny"),
         share: getValue("share"),
-        links: linkData
+        somethingToShare: getValue("share"),
+        links: linkData,
+        footerLinks: linkData.map((link) => ({
+            label: link.name,
+            url: link.url
+        }))
     };
 }
 
