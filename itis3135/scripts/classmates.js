@@ -3,7 +3,10 @@ async function loadClassmates() {
     const loadingStatus = document.getElementById("loading-status");
 
     try {
-        const response = await fetch("https://intro-form.tommyhost.ing/");
+       const response = await fetch(
+    "https://api.allorigins.win/raw?url=" +
+    encodeURIComponent("https://intro-form.tommyhost.ing/")
+);
 
         if (!response.ok) {
             throw new Error("Unable to retrieve introductions.");
