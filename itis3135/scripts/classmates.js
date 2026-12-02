@@ -1,7 +1,7 @@
-const container = document.getElementById("classmates-container");
-const loadingStatus = document.getElementById("loading-status");
-
 async function loadClassmates() {
+    const container = document.getElementById("classmates-container");
+    const loadingStatus = document.getElementById("loading-status");
+
     try {
         const response = await fetch("https://intro-form.tommyhost.ing/");
 
@@ -40,13 +40,12 @@ async function loadClassmates() {
 
             const heading = document.createElement("h3");
             heading.textContent = name;
-
             card.appendChild(heading);
 
             if (typeof data.img === "string" && data.img.trim()) {
                 const picture = document.createElement("img");
 
-                picture.alt = data.pictureAlt || `Photo of ${name}`;
+                picture.alt = data.pictureAlt || "Photo of " + name;
                 picture.loading = "lazy";
 
                 if (data.img.startsWith("data:image/")) {
@@ -74,33 +73,37 @@ async function loadClassmates() {
 
             const mascotText = document.createElement("p");
             mascotText.textContent = mascot;
-
             card.appendChild(mascotText);
 
             const quote = document.createElement("blockquote");
             quote.textContent = data.quote
-                ? `“${data.quote}”`
+                ? '"' + data.quote + '"'
                 : "No quote provided.";
 
             card.appendChild(quote);
 
             if (data.quoteAuthor) {
                 const author = document.createElement("p");
-                author.textContent = `— ${data.quoteAuthor}`;
-
+                author.textContent = "- " + data.quoteAuthor;
                 card.appendChild(author);
             }
 
             container.appendChild(card);
         }
 
-        loadingStatus.textContent = `${classmates.length} classmates found.`;
+        loadingStatus.textContent =
+            classmates.length + " classmates found.";
 
-   } catch (error) {
-    console.error("Classmates error:", error);
-    loadingStatus.textContent =
-        "Unable to load classmates: " + error.message;
+    } catch (error) {
+        console.error("Classmates error:", error);
+
+        loadingStatus.textContent =
+            "Unable to load classmates: " + error.message;
     }
 }
 
-document.addEventListener("DOMContentLoaded", loadClassmates);
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadClassmates);
+} else {
+    loadClassmates();
+}
