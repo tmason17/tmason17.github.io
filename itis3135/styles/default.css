@@ -132,6 +132,7 @@ h3 {
     width: 180px;
     height: 180px;
     object-fit: cover;
+    object-position: center top;
     border-radius: 8px;
 }
 
