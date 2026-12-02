@@ -96,9 +96,10 @@ async function loadClassmates() {
 
         loadingStatus.textContent = `${classmates.length} classmates found.`;
 
-    } catch (error) {
-        loadingStatus.textContent =
-            "Unable to load classmates. Please try again later.";
+   } catch (error) {
+    console.error("Classmates error:", error);
+    loadingStatus.textContent =
+        "Unable to load classmates: " + error.message;
     }
 }
 
