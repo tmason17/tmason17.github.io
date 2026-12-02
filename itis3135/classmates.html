@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tony Mason's Timeless Monkey | ITIS3135 | Classmates</title>
+
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="stylesheet" href="styles/default.css">
+
+    <!-- Vicunadator (llama) -->
+    <script
+        src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+        defer>
+    </script>
+
+    <!-- Accumulus (cloud) - must be last item in head -->
+    <script
+        src="https://lint.page/kit/4d0fe3.js"
+        crossorigin="anonymous">
+    </script>
+</head>
+
+<body>
+
+    <!-- Shared website header -->
+    <div data-include="components/header.html"></div>
+
+    <main>
+        <h2>Classmates</h2>
+
+        <p>Meet the students of ITIS3135 and discover their mascots and favorite quotes.</p>
+
+        <p>These introductions are retrieved directly from our class introduction database.</p>
+
+        <!-- Displays the status of the API request -->
+        <p id="loading-status" role="status">Loading classmates...</p>
+
+        <!-- Contains the classmate introduction cards -->
+        <section id="classmates-container" aria-label="Classmate introductions"></section>
+    </main>
+
+    <!-- Shared website footer -->
+    <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="scripts/classmates.js"></script>
+
+</body>
+
+</html>
