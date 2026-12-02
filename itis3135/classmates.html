@@ -25,7 +25,7 @@
 
 <body>
 
-    <!-- Shared website header -->
+    <!-- This div is required to load the shared website header. -->
     <div data-include="components/header.html"></div>
 
     <main>
@@ -35,14 +35,20 @@
 
         <p>These introductions are retrieved directly from our class introduction database.</p>
 
-        <!-- Displays the status of the API request -->
+        <figure>
+            <img src="images/me.jpg" alt="Photo of Tony Mason" width="200">
+            <figcaption>Meet your classmate, Tony Mason.</figcaption>
+        </figure>
+
+        <!-- The loading-status id allows JavaScript to update the API request status. -->
         <p id="loading-status" role="status">Loading classmates...</p>
 
-        <!-- Contains the classmate introduction cards -->
+        <!-- The classmates-container id allows JavaScript to insert introduction cards. -->
+        <!-- The classmate-card class provides consistent styling for generated cards. -->
         <section id="classmates-container" aria-label="Classmate introductions"></section>
     </main>
 
-    <!-- Shared website footer -->
+    <!-- This div is required to load the shared website footer. -->
     <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>

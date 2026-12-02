@@ -1,5 +1,5 @@
 const container = document.getElementById("classmates-container");
-const status = document.getElementById("loading-status");
+const loadingStatus = document.getElementById("loading-status");
 
 async function loadClassmates() {
     try {
@@ -19,6 +19,8 @@ async function loadClassmates() {
 
                 return String(first).localeCompare(String(second));
             });
+
+        container.textContent = "";
 
         for (const [username, record] of classmates) {
             const data = record.introductionData;
@@ -42,32 +44,31 @@ async function loadClassmates() {
             card.appendChild(heading);
 
             if (typeof data.img === "string" && data.img.trim()) {
-                try {
-                    const imageUrl = new URL(
-                        data.img,
-                        record.jsonUrl || document.baseURI
-                    );
+                const picture = document.createElement("img");
 
-                    if (
-                        imageUrl.protocol === "https:" ||
-                        imageUrl.protocol === "http:" ||
-                        data.img.startsWith("data:image/")
-                    ) {
-                        const picture = document.createElement("img");
+                picture.alt = data.pictureAlt || `Photo of ${name}`;
+                picture.loading = "lazy";
 
-                        picture.alt = data.pictureAlt || `Photo of ${name}`;
-                        picture.loading = "lazy";
+                if (data.img.startsWith("data:image/")) {
+                    picture.src = data.img;
+                    card.appendChild(picture);
+                } else {
+                    try {
+                        const imageUrl = new URL(
+                            data.img,
+                            record.jsonUrl || record.baseSiteUrl || document.baseURI
+                        );
 
-                        picture.addEventListener("error", () => {
-                            picture.remove();
-                        });
-
-                        picture.src = imageUrl.href;
-
-                        card.appendChild(picture);
+                        if (
+                            imageUrl.protocol === "https:" ||
+                            imageUrl.protocol === "http:"
+                        ) {
+                            picture.src = imageUrl.href;
+                            card.appendChild(picture);
+                        }
+                    } catch (error) {
+                        // Skip invalid image URLs.
                     }
-                } catch {
-                    // Skip invalid image URLs.
                 }
             }
 
@@ -93,12 +94,12 @@ async function loadClassmates() {
             container.appendChild(card);
         }
 
-        status.textContent = `${classmates.length} classmates found.`;
+        loadingStatus.textContent = `${classmates.length} classmates found.`;
 
-    } catch {
-        status.textContent =
+    } catch (error) {
+        loadingStatus.textContent =
             "Unable to load classmates. Please try again later.";
     }
 }
 
-loadClassmates();
+document.addEventListener("DOMContentLoaded", loadClassmates);
